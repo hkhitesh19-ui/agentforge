@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+
 import httpx
 import pytest
 
@@ -54,7 +55,11 @@ async def test_sub_agent_compiles_and_executes_with_tool_call() -> None:
         [
             LlmResponse(
                 content=None,
-                tool_calls=(ToolCall(id="tc1", name="demo.order_status", arguments={"orderId": "1001"}),),
+                tool_calls=(
+                    ToolCall(
+                        id="tc1", name="demo.order_status", arguments={"orderId": "1001"}
+                    ),
+                ),
             ),
             LlmResponse(content="Order 1001 is shipped via BlueDart."),
         ]
@@ -115,7 +120,12 @@ async def test_browser_inspect_tool_forwards_to_sandbox(monkeypatch: pytest.Monk
         assert payload["url"] == "https://customerpilot.in"
         return httpx.Response(
             200,
-            json={"url": "https://customerpilot.in", "status": 200, "title": "CustomerPilot", "textExcerpt": "OK"},
+            json={
+                "url": "https://customerpilot.in",
+                "status": 200,
+                "title": "CustomerPilot",
+                "textExcerpt": "OK",
+            },
         )
 
     tool = BrowserInspectTool(transport=httpx.MockTransport(handler))
@@ -155,7 +165,11 @@ async def test_sub_agent_enforces_step_limit() -> None:
             {
                 "id": "specialist",
                 "type": "sub_agent",
-                "config": {"instructions": "Loop tool calls", "tools": ["demo.order_status"], "maxSteps": 1},
+                "config": {
+                    "instructions": "Loop tool calls",
+                    "tools": ["demo.order_status"],
+                    "maxSteps": 1,
+                },
             },
             {"id": "end", "type": "end", "config": {}},
         ],
@@ -168,7 +182,12 @@ async def test_sub_agent_enforces_step_limit() -> None:
     assert vr.ok and vr.graph is not None
     compiled = compile_workflow(vr.graph, registry=build_default_registry())
     tc = ToolCall(id="tc1", name="demo.order_status", arguments={"orderId": "1001"})
-    adapter = _FakeAdapter([LlmResponse(content=None, tool_calls=(tc,)), LlmResponse(content=None, tool_calls=(tc,))])
+    adapter = _FakeAdapter(
+        [
+            LlmResponse(content=None, tool_calls=(tc,)),
+            LlmResponse(content=None, tool_calls=(tc,)),
+        ]
+    )
     res = await compiled.run(adapter=adapter, workflow_input={"question": "Check 1001"})
     assert res.status == "failed"
     assert res.error is not None and res.error.code == "SUB_AGENT_STEP_LIMIT"

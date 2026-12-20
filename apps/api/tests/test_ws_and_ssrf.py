@@ -23,7 +23,9 @@ class _FakeStore:
         return [(eid, ev) for eid, ev in self._events if eid > last_id]
 
 
-def test_websocket_streams_ordered_events_and_supports_reconnect(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_websocket_streams_ordered_events_and_supports_reconnect(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     events = [
         ("1-0", {"type": "node_start", "nodeId": "start"}),
         ("2-0", {"type": "node_end", "nodeId": "start"}),

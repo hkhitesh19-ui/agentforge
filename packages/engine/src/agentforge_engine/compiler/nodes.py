@@ -491,7 +491,9 @@ async def _run_sub_agent(
             ChatMessage(role="assistant", content=response.content, tool_calls=response.tool_calls)
         )
         for call in response.tool_calls:
-            await _emit(runtime, EngineEvent(type="tool_call", node_id=node.id, tool_name=call.name))
+            await _emit(
+                runtime, EngineEvent(type="tool_call", node_id=node.id, tool_name=call.name)
+            )
             started = time.monotonic()
             try:
                 result = await runtime.registry.execute(

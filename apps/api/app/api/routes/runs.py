@@ -200,7 +200,9 @@ async def _enforce_live_provider_rate_limit(http_request: Request, provider: str
             status_code=429,
             detail={
                 "code": "RATE_LIMITED",
-                "message": f"Hourly live-model limit reached ({limit}/hour). Use mock or retry later.",
+                "message": (
+                    f"Hourly live-model limit reached ({limit}/hour). Use mock or retry later."
+                ),
             },
             headers={"Retry-After": "3600"},
         )
@@ -520,7 +522,10 @@ async def stream_run_ws(
     if run is None:
         persisted = (
             await session.execute(
-                text("SELECT seq, payload::text AS payload FROM run_events WHERE run_id = :run_id ORDER BY seq"),
+                text(
+                    "SELECT seq, payload::text AS payload "
+                    "FROM run_events WHERE run_id = :run_id ORDER BY seq"
+                ),
                 {"run_id": run_id},
             )
         ).mappings()
