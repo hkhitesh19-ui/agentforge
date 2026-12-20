@@ -19,7 +19,9 @@ class _FakeStore:
     async def get_run(self, run_id: str) -> dict[str, Any] | None:
         return {"id": run_id, "status": "running"} if run_id == "run-live" else None
 
-    async def read_events(self, run_id: str, *, last_id: str = "0-0", block_ms: int = 1000):
+    async def read_events(
+        self, run_id: str, *, last_id: str = "0-0", block_ms: int = 1000
+    ) -> list[tuple[str, dict[str, Any]]]:
         return [(eid, ev) for eid, ev in self._events if eid > last_id]
 
 

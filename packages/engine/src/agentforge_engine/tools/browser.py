@@ -6,7 +6,7 @@ import os
 from typing import Any
 
 import httpx
-from pydantic import Field
+from pydantic import BaseModel, Field
 
 from agentforge_engine.tools.base import ToolInput
 from agentforge_engine.tools.registry import ToolError
@@ -33,13 +33,17 @@ class BrowserInspectTool:
     def __init__(self, *, transport: httpx.AsyncBaseTransport | None = None) -> None:
         self._transport = transport
 
+    async def run(self, arguments: BaseModel) -> dict[str, Any]:
+        assert isinstance(arguments, BrowserInspectArgs)
+        return await self.execute(arguments)
+
     async def execute(self, args: BrowserInspectArgs) -> dict[str, Any]:
         url = os.environ.get("BROWSER_SANDBOX_URL", "").rstrip("/")
         token = os.environ.get("SANDBOX_TOKEN", "")
         if not url or not token:
             raise ToolError(
-                "TOOL_NOT_CONFIGURED",
                 "BROWSER_SANDBOX_URL and SANDBOX_TOKEN must be set to use browser.inspect",
+                code="TOOL_NOT_CONFIGURED",
             )
 
         async with httpx.AsyncClient(
@@ -52,7 +56,7 @@ class BrowserInspectTool:
             )
         if resp.status_code >= 400:
             raise ToolError(
-                "BROWSER_INSPECT_FAILED",
                 f"Browser sandbox returned HTTP {resp.status_code}",
+                code="BROWSER_INSPECT_FAILED",
             )
         return dict(resp.json())

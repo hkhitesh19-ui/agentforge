@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 
 import httpx
 import pytest
 from agentforge_schema import validate_workflow_graph
 
 from agentforge_engine.compiler import compile_workflow
-from agentforge_engine.llm.base import ChatMessage, LlmResponse, ToolCall
+from agentforge_engine.llm.base import ChatMessage, LlmResponse, ToolCall, ToolSpec
 from agentforge_engine.tools.browser import BrowserInspectArgs, BrowserInspectTool
 from agentforge_engine.tools.defaults import build_default_registry
 
@@ -20,7 +21,14 @@ class _FakeAdapter:
         self._responses = list(responses)
         self.calls: list[list[ChatMessage]] = []
 
-    async def complete(self, messages, *, tools=(), temperature=None, max_tokens=None):
+    async def complete(
+        self,
+        messages: Sequence[ChatMessage],
+        *,
+        tools: Sequence[ToolSpec] = (),
+        temperature: float | None = None,
+        max_tokens: int | None = None,
+    ) -> LlmResponse:
         self.calls.append(list(messages))
         return self._responses.pop(0)
 

@@ -368,7 +368,7 @@ async def _run_llm(node: LlmNode, state: WorkflowState, runtime: NodeRuntime) ->
             new_messages.append(tool_message)
 
 
-async def _emit_text(runtime: NodeRuntime, node: LlmNode, text: str) -> None:
+async def _emit_text(runtime: NodeRuntime, node: LlmNode | SubAgentNode, text: str) -> None:
     if not text:
         return
     if isinstance(runtime.adapter, StreamingLlmAdapter):
