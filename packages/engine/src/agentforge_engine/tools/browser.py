@@ -27,7 +27,7 @@ class BrowserInspectTool:
         "Runs in a dedicated 768 MB browser-sandbox container with SSRF private-IP blocking "
         "and strict timeout bounds."
     )
-    args_model = BrowserInspectArgs
+    args_model: type[BaseModel] = BrowserInspectArgs
     consequential = False
 
     def __init__(self, *, transport: httpx.AsyncBaseTransport | None = None) -> None:
