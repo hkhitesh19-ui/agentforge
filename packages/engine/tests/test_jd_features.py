@@ -4,12 +4,12 @@ import json
 
 import httpx
 import pytest
+from agentforge_schema import validate_workflow_graph
 
 from agentforge_engine.compiler import compile_workflow
 from agentforge_engine.llm.base import ChatMessage, LlmResponse, ToolCall
 from agentforge_engine.tools.browser import BrowserInspectArgs, BrowserInspectTool
 from agentforge_engine.tools.defaults import build_default_registry
-from agentforge_schema import validate_workflow_graph
 
 
 class _FakeAdapter:
@@ -56,9 +56,7 @@ async def test_sub_agent_compiles_and_executes_with_tool_call() -> None:
             LlmResponse(
                 content=None,
                 tool_calls=(
-                    ToolCall(
-                        id="tc1", name="demo.order_status", arguments={"orderId": "1001"}
-                    ),
+                    ToolCall(id="tc1", name="demo.order_status", arguments={"orderId": "1001"}),
                 ),
             ),
             LlmResponse(content="Order 1001 is shipped via BlueDart."),

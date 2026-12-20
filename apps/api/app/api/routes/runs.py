@@ -187,8 +187,10 @@ async def _enforce_live_provider_rate_limit(http_request: Request, provider: str
     if limit <= 0:
         return
     forwarded = http_request.headers.get("x-forwarded-for", "")
-    client_ip = forwarded.split(",")[0].strip() if forwarded else (
-        http_request.client.host if http_request.client else "unknown"
+    client_ip = (
+        forwarded.split(",")[0].strip()
+        if forwarded
+        else (http_request.client.host if http_request.client else "unknown")
     )
     key = f"rl:live_run:{client_ip}"
     redis = get_redis()
