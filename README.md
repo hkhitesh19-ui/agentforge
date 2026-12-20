@@ -1,5 +1,7 @@
 # AgentForge
 
+[![CI](https://github.com/hkhitesh19-ui/agentforge/actions/workflows/ci.yml/badge.svg)](https://github.com/hkhitesh19-ui/agentforge/actions/workflows/ci.yml)
+
 A visual platform for creating, testing, versioning, deploying and monitoring AI agents.
 
 - Live demo: https://agentforge-web-blond.vercel.app (and https://customerpilot.in/agent-builder)
