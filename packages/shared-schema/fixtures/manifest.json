@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "file": "valid/basic-linear.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "valid/branching.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "valid/loop-with-limit.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "invalid/missing-start.json",
+      "valid": false,
+      "errors": [
+        "MISSING_START"
+      ]
+    },
+    {
+      "file": "invalid/multiple-start.json",
+      "valid": false,
+      "errors": [
+        "MULTIPLE_START"
+      ]
+    },
+    {
+      "file": "invalid/duplicate-node-id.json",
+      "valid": false,
+      "errors": [
+        "DUPLICATE_NODE_ID"
+      ]
+    },
+    {
+      "file": "invalid/dangling-edge.json",
+      "valid": false,
+      "errors": [
+        "EDGE_UNKNOWN_NODE"
+      ]
+    },
+    {
+      "file": "invalid/cycle-without-loop-flag.json",
+      "valid": false,
+      "errors": [
+        "UNEXPECTED_CYCLE"
+      ]
+    },
+    {
+      "file": "invalid/loop-without-max-iterations.json",
+      "valid": false,
+      "errors": [
+        "LOOP_LIMIT_REQUIRED"
+      ]
+    },
+    {
+      "file": "invalid/self-loop.json",
+      "valid": false,
+      "errors": [
+        "SELF_LOOP"
+      ]
+    },
+    {
+      "file": "invalid/loop-edge-outside-cycle.json",
+      "valid": false,
+      "errors": [
+        "LOOP_EDGE_OUTSIDE_CYCLE"
+      ]
+    },
+    {
+      "file": "invalid/unreachable-node.json",
+      "valid": false,
+      "errors": [
+        "UNREACHABLE_NODE"
+      ]
+    },
+    {
+      "file": "invalid/unknown-node-type.json",
+      "valid": false,
+      "errors": [
+        "INVALID_DOCUMENT"
+      ]
+    },
+    {
+      "file": "invalid/tool-missing-name.json",
+      "valid": false,
+      "errors": [
+        "INVALID_DOCUMENT"
+      ]
+    },
+    {
+      "file": "invalid/end-has-outgoing.json",
+      "valid": false,
+      "errors": [
+        "END_HAS_OUTGOING"
+      ]
+    },
+    {
+      "file": "invalid/tool-name-with-space.json",
+      "valid": false,
+      "errors": [
+        "INVALID_DOCUMENT"
+      ]
+    }
+  ]
+}

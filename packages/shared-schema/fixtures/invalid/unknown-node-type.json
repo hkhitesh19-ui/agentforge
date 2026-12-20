@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "name": "Unknown node type",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "magic",
+      "type": "magic",
+      "label": "Magic"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "magic"
+    },
+    {
+      "id": "e2",
+      "source": "magic",
+      "target": "end"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1",
+  "name": "Duplicate node id",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "llm",
+      "type": "llm",
+      "label": "First"
+    },
+    {
+      "id": "llm",
+      "type": "tool",
+      "label": "Second",
+      "config": {
+        "toolName": "orders.lookup"
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "llm"
+    },
+    {
+      "id": "e2",
+      "source": "llm",
+      "target": "end"
+    }
+  ]
+}

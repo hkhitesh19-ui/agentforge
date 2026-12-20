@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "name": "Tool name with a space",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start"
+    },
+    {
+      "id": "tool",
+      "type": "tool",
+      "config": {
+        "toolName": "bad tool"
+      }
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "tool"
+    },
+    {
+      "id": "e2",
+      "source": "tool",
+      "target": "end"
+    }
+  ]
+}

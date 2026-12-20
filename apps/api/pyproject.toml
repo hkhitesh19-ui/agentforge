@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentforge-api"
+version = "0.1.0"
+description = "AgentForge API - workflow validation, compilation and run orchestration"
+requires-python = ">=3.11"
+dependencies = [
+  "agentforge-engine",
+  "agentforge-schema",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.4,<3",
+  "pgvector>=0.3,<1",
+  "sqlalchemy[asyncio]>=2.0.30,<3",
+  "asyncpg>=0.29,<1",
+  "alembic>=1.13,<2",
+  "redis>=5.0,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.uv.sources]
+agentforge-engine = { path = "../../packages/engine", editable = true }
+agentforge-schema = { path = "../../packages/shared-schema/python", editable = true }
+
+[dependency-groups]
+dev = [
+  "httpx>=0.27,<1",
+  "mypy>=1.10,<2",
+  "pytest>=8.2,<10",
+  "pytest-asyncio>=0.23,<2",
+  "ruff>=0.6,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["app", "tests"]
+plugins = ["pydantic.mypy"]

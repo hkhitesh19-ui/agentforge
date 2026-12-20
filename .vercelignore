@@ -1,0 +1,12 @@
+node_modules
+.venv
+.next
+__pycache__
+.pytest_cache
+apps/api
+apps/worker
+apps/sandbox
+apps/browser-sandbox
+apps/order-service
+packages/engine
+.git

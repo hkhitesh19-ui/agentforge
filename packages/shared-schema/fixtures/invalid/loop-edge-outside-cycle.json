@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1",
+  "name": "Loop flag on a non-cyclic edge",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "llm1",
+      "type": "llm",
+      "label": "First"
+    },
+    {
+      "id": "llm2",
+      "type": "llm",
+      "label": "Second"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "llm1"
+    },
+    {
+      "id": "e2",
+      "source": "llm1",
+      "target": "llm2",
+      "isLoop": true
+    },
+    {
+      "id": "e3",
+      "source": "llm2",
+      "target": "end"
+    }
+  ],
+  "settings": {
+    "maxIterations": 3
+  }
+}

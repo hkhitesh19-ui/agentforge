@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1",
+  "name": "Edge to unknown node",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "llm",
+      "type": "llm",
+      "label": "Answer"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "llm"
+    },
+    {
+      "id": "e2",
+      "source": "llm",
+      "target": "ghost"
+    },
+    {
+      "id": "e3",
+      "source": "ghost",
+      "target": "end"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1",
+  "name": "Tool node without a tool name",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "tool",
+      "type": "tool",
+      "label": "Tool",
+      "config": {}
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "tool"
+    },
+    {
+      "id": "e2",
+      "source": "tool",
+      "target": "end"
+    }
+  ]
+}

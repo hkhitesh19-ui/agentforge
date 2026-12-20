@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1",
+  "name": "Basic linear assistant",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "config": {
+        "inputExample": {
+          "question": "Where is order 42?"
+        }
+      }
+    },
+    {
+      "id": "answer",
+      "type": "llm",
+      "label": "Answer",
+      "position": {
+        "x": 240,
+        "y": 0
+      },
+      "config": {
+        "model": "mock-llm",
+        "systemPrompt": "Be helpful."
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End",
+      "position": {
+        "x": 480,
+        "y": 0
+      },
+      "config": {
+        "outputKey": "text"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-start-answer",
+      "source": "start",
+      "target": "answer"
+    },
+    {
+      "id": "e-answer-end",
+      "source": "answer",
+      "target": "end"
+    }
+  ],
+  "settings": {
+    "maxSteps": 8,
+    "timeoutMs": 30000
+  }
+}

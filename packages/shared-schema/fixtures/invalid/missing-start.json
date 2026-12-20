@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1",
+  "name": "No start node",
+  "nodes": [
+    {
+      "id": "answer",
+      "type": "llm",
+      "label": "Answer"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "answer",
+      "target": "end"
+    }
+  ]
+}

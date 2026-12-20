@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentforge-worker"
+version = "0.1.0"
+description = "AgentForge background worker: executes queued runs and records sessions"
+requires-python = ">=3.11"
+dependencies = [
+  "agentforge-engine",
+  "asyncpg>=0.29,<1",
+  "pydantic-settings>=2.4,<3",
+  "redis>=5.0,<7",
+  "sqlalchemy[asyncio]>=2.0.36,<3",
+]
+
+[tool.uv.sources]
+agentforge-engine = { path = "../../packages/engine", editable = true }
+agentforge-schema = { path = "../../packages/shared-schema/python", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["worker"]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.10,<2",
+  "pytest>=8.2,<10",
+  "pytest-asyncio>=0.23,<2",
+  "ruff>=0.6,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["worker", "tests"]

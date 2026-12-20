@@ -1,0 +1,36 @@
+# Node
+node_modules/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Tooling / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Playwright
+apps/web/test-results/
+apps/web/playwright-report/
+
+.vercel
+.env*

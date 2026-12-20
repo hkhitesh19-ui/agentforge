@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1",
+  "name": "Self loop",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "worker",
+      "type": "tool",
+      "label": "Worker",
+      "config": {
+        "toolName": "sandbox.echo"
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "worker"
+    },
+    {
+      "id": "e2",
+      "source": "worker",
+      "target": "worker",
+      "isLoop": true
+    },
+    {
+      "id": "e3",
+      "source": "worker",
+      "target": "end"
+    }
+  ],
+  "settings": {
+    "maxIterations": 3
+  }
+}

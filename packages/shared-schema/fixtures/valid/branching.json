@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1",
+  "name": "Order assistant with tool branch",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "classify",
+      "type": "condition",
+      "label": "Classify",
+      "config": {
+        "expression": "input.intent == 'order_status'"
+      }
+    },
+    {
+      "id": "answer",
+      "type": "llm",
+      "label": "Answer",
+      "config": {
+        "model": "mock-llm"
+      }
+    },
+    {
+      "id": "lookup",
+      "type": "tool",
+      "label": "Lookup order",
+      "config": {
+        "toolName": "orders.lookup",
+        "arguments": {
+          "orderId": "input.orderId"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "classify"
+    },
+    {
+      "id": "e2",
+      "source": "classify",
+      "target": "answer",
+      "sourceHandle": "true"
+    },
+    {
+      "id": "e3",
+      "source": "classify",
+      "target": "lookup",
+      "sourceHandle": "false"
+    },
+    {
+      "id": "e4",
+      "source": "answer",
+      "target": "end"
+    },
+    {
+      "id": "e5",
+      "source": "lookup",
+      "target": "end"
+    }
+  ]
+}

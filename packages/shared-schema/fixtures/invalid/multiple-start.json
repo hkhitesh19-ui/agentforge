@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "name": "Two start nodes",
+  "nodes": [
+    {
+      "id": "start-a",
+      "type": "start",
+      "label": "Start A"
+    },
+    {
+      "id": "start-b",
+      "type": "start",
+      "label": "Start B"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start-a",
+      "target": "end"
+    },
+    {
+      "id": "e2",
+      "source": "start-b",
+      "target": "end"
+    }
+  ]
+}

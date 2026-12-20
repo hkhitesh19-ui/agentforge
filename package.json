@@ -1,0 +1,24 @@
+{
+  "name": "agentforge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AgentForge - visual platform to build, test, version, deploy and monitor AI agents",
+  "workspaces": [
+    "apps/web",
+    "packages/shared-schema"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace @agentforge/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test:e2e": "playwright test --config apps/web/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

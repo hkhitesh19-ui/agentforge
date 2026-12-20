@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1",
+  "name": "Loop without iteration limit",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "draft",
+      "type": "llm",
+      "label": "Draft answer",
+      "config": {
+        "model": "mock-llm"
+      }
+    },
+    {
+      "id": "check",
+      "type": "condition",
+      "label": "Good enough?",
+      "config": {
+        "expression": "output.confidence > 0.8"
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "draft"
+    },
+    {
+      "id": "e2",
+      "source": "draft",
+      "target": "check"
+    },
+    {
+      "id": "e3",
+      "source": "check",
+      "target": "end",
+      "sourceHandle": "done"
+    },
+    {
+      "id": "e4",
+      "source": "check",
+      "target": "draft",
+      "sourceHandle": "retry",
+      "isLoop": true
+    }
+  ],
+  "settings": {
+    "maxSteps": 10,
+    "timeoutMs": 60000
+  }
+}

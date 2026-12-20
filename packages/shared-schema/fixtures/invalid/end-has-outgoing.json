@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "name": "End node with outgoing edge",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "end-a",
+      "type": "end",
+      "label": "End A"
+    },
+    {
+      "id": "end-b",
+      "type": "end",
+      "label": "End B"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "end-a"
+    },
+    {
+      "id": "e2",
+      "source": "end-a",
+      "target": "end-b"
+    }
+  ]
+}

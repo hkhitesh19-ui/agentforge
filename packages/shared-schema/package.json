@@ -1,0 +1,27 @@
+{
+  "name": "@agentforge/shared-schema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Versioned workflow contract shared by the AgentForge web app (Zod) and API (Pydantic)",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "3.2.7"
+  }
+}
